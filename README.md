@@ -1,6 +1,14 @@
 # GuideMatch (Django)
 
-Платформа поиска местных гидов и туров по Казахстану, перенесённая на Django.
+Платформа поиска местных гидов и туров по Казахстану. Язык сайта по-прежнему переключается в шапке: қазақша, русский, English.
+
+## Открыть сайт
+
+**На своём компьютере (Windows).** Скачайте проект с GitHub и дважды нажмите файл `start.bat`. Он сам поставит библиотеки, подготовит базу и откроет сайт в браузере. Окно с чёрным текстом не закрывайте: пока оно открыто, сайт работает. Нужен [Python 3.12](https://www.python.org/downloads/) с галочкой «Add python.exe to PATH».
+
+**Прямо со страницы GitHub, без установки Python.** Нажмите зелёную кнопку **Code → Codespaces → Create codespace** или откройте [codespaces.new/erabobriw/Pypro](https://codespaces.new/erabobriw/Pypro). Через несколько минут сайт откроется во вкладке браузера. Это тот же Django-проект.
+
+На Linux и macOS в папке проекта выполните `sh start.sh`.
 
 ## Возможности
 - Каталог из 12 туров по 6 регионам Казахстана и 8 проверенных гидов (SQLite / Django ORM + Django Admin).
@@ -9,17 +17,6 @@
 - Интерактивная карта Казахстана на Leaflet с маршрутами, остановками (включая ночёвки и фото) и API трассировки (`/api/trace-route/`) через OSRM / Valhalla с fallback на схему.
 - Калькулятор комиссии 12% на главной странице и бронирование дат выезда (следующие 6 суббот) с проверкой оставшихся мест и эскроу-разбивкой в `/bookings/`.
 
-## Запуск
+`python manage.py migrate` применяет `guidematch.0001_initial` (регионы, гиды, туры, остановки, брони) и `guidematch.0002_seed_catalog` (6 регионов, 8 гидов, 12 туров). Повторно обновить каталог: `python manage.py seed_catalog`.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python manage.py migrate    # таблицы + каталог туров и гидов
-python manage.py runserver 8000
-```
-
-`migrate` применяет `guidematch.0001_initial` (регионы, гиды, туры, остановки, брони) и `guidematch.0002_seed_catalog` (6 регионов, 8 гидов, 12 туров). Повторно обновить каталог: `python manage.py seed_catalog`.
-
-После запуска откройте `http://127.0.0.1:8000/`.
 Админ-панель доступна на `/admin/` (при необходимости создайте суперпользователя командой `manage.py createsuperuser`).

@@ -1,0 +1,18 @@
+{
+  "name": "GuideMatch",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "GuideMatch",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "python -m pip install -r requirements.txt && python manage.py migrate",
+  "postStartCommand": "python manage.py runserver 0.0.0.0:8000",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}
