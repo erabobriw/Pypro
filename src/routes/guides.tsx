@@ -37,9 +37,14 @@ function GuidesPage() {
                     {tx(guide.village, lang)} · {tx(region.name, lang)}
                   </p>
                   <p className="mt-2 text-sm text-cream">{tx(guide.bio, lang)}</p>
-                  <p className="mt-3 text-xs text-muted">
-                    {guide.years} {t.guideYears} · {t.guideLangs}: {langList(guide.languages)} · {toursForGuide(guide.id).length}{" "}
-                    {t.navTours.toLowerCase()}
+                  <p className="mt-3 flex flex-wrap gap-2 text-xs">
+                    <span className="rounded-full bg-surface-2 px-3 py-1 text-cream">
+                      {guide.years} {t.guideYears}
+                    </span>
+                    <span className="rounded-full bg-surface-2 px-3 py-1 text-cream">{langList(guide.languages)}</span>
+                    <span className="rounded-full bg-surface-2 px-3 py-1 text-muted">
+                      {toursForGuide(guide.id).length} {t.navTours.toLowerCase()}
+                    </span>
                   </p>
                 </div>
               </div>

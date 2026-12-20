@@ -4,6 +4,7 @@ import { useBookings } from "@/lib/bookings";
 import { useI18n } from "@/lib/i18n";
 import { tx } from "@/lib/lang";
 import { formatKzt } from "@/lib/money";
+import { SplitBar } from "@/components/split-bar";
 import { exploreSearch } from "@/lib/search";
 
 export const Route = createFileRoute("/bookings")({ component: BookingsPage });
@@ -45,6 +46,9 @@ function BookingsPage() {
                     </p>
                   </div>
                   <span className="rounded-full bg-copper/15 px-3 py-1 text-xs font-semibold text-copper">{t.bookingStatus}</span>
+                </div>
+                <div className="mt-3">
+                  <SplitBar pay={item.pay} fee={item.fee} />
                 </div>
                 <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
                   <div>

@@ -127,6 +127,18 @@ const kk = {
   langNameKk: "Қаз",
   langNameRu: "Рус",
   langNameEn: "Eng",
+  regionWord: "аймақ",
+  gapKicker: "Мәселе",
+  gapTitle: "Неге бұл платформа",
+  gap1: "Гид көрінбейді",
+  gap1t: "Ауылдағы гидті таныс пен желі арқылы іздейді. Баға, күн және бағыт алдын ала жоқ.",
+  gap2: "Абонент ауыр",
+  gap2t: "Шағын гид ай сайын төлей алмайды. Комиссия тек өткен турдан.",
+  gap3: "Төлем ашық емес",
+  gap3t: "Ақша тур біткенше эскроуда. 12% платформаға, қалғаны гидке.",
+  calcTitle: "Комиссияны өзіңіз көріңіз",
+  calcPrice: "Баға, адамға",
+  calcHint: "Сырғытпаны жылжытыңыз — төлем, 12% және гидтің үлесі бірден өзгереді.",
 };
 
 export type Dict = typeof kk;
@@ -257,6 +269,18 @@ const ru: Dict = {
   langNameKk: "Қаз",
   langNameRu: "Рус",
   langNameEn: "Eng",
+  regionWord: "региона",
+  gapKicker: "Проблема",
+  gapTitle: "Зачем эта платформа",
+  gap1: "Гида не видно",
+  gap1t: "Сельского гида ищут через знакомых. Цены, даты и маршрута заранее нет.",
+  gap2: "Абонентка неподъёмна",
+  gap2t: "Небольшой гид не может платить каждый месяц. Доля только с прошедшего тура.",
+  gap3: "Оплата непрозрачна",
+  gap3t: "Деньги в эскроу до конца тура. 12% платформе, остальное гиду.",
+  calcTitle: "Посчитайте комиссию сами",
+  calcPrice: "Цена с человека",
+  calcHint: "Двигайте ползунок — оплата, 12% и доля гида меняются сразу.",
 };
 
 const en: Dict = {
@@ -386,6 +410,18 @@ const en: Dict = {
   langNameKk: "Қаз",
   langNameRu: "Рус",
   langNameEn: "Eng",
+  regionWord: "regions",
+  gapKicker: "The gap",
+  gapTitle: "Why this platform",
+  gap1: "The guide is invisible",
+  gap1t: "A village guide is found through friends. Price, date, and route are not known ahead.",
+  gap2: "A subscription is too heavy",
+  gap2t: "A small guide cannot pay every month. The share comes only after the tour.",
+  gap3: "Payment is opaque",
+  gap3t: "Money stays in escrow until the tour ends. 12% to the platform, the rest to the guide.",
+  calcTitle: "See the commission yourself",
+  calcPrice: "Price per person",
+  calcHint: "Move the slider — the payment, the 12%, and the guide’s share update at once.",
 };
 
 const dictionaries: Record<Lang, Dict> = { kk, ru, en };

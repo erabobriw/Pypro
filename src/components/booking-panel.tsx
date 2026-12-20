@@ -5,6 +5,7 @@ import { seatsLeft, upcomingSaturdays } from "@/lib/departures";
 import { useBookings } from "@/lib/bookings";
 import { useI18n } from "@/lib/i18n";
 import { formatKzt, quote } from "@/lib/money";
+import { SplitBar } from "@/components/split-bar";
 
 export function BookingPanel({ tour }: { tour: Tour }) {
   const { t, lang } = useI18n();
@@ -92,6 +93,9 @@ export function BookingPanel({ tour }: { tour: Tour }) {
         <Row label={t.bookingFee} value={formatKzt(numbers.fee)} />
         <Row label={t.bookingPayout} value={formatKzt(numbers.payout)} />
       </dl>
+      <div className="mt-3">
+        <SplitBar pay={numbers.pay} fee={numbers.fee} />
+      </div>
       {error === "date" ? <p className="mt-3 text-sm text-copper">{t.bookingNeedDate}</p> : null}
       {error === "full" ? <p className="mt-3 text-sm text-copper">{t.bookingFull}</p> : null}
       {held ? (

@@ -14,7 +14,12 @@ export function TourCard({ tour, onMap }: { tour: Tour; onMap?: (id: string) => 
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-      <img src={tour.image} alt={tx(tour.title, lang)} className="h-44 w-full object-cover" />
+      <div className="relative">
+        <img src={tour.image} alt={tx(tour.title, lang)} className="h-48 w-full object-cover" />
+        <span className="absolute top-3 left-3 rounded-full bg-bg/90 px-3 py-1 text-xs text-cream">
+          {dayLabel(tour.days, lang)} · {transportLabel(tour.transport, t)}
+        </span>
+      </div>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-copper">{tx(region.name, lang)}</p>
@@ -26,7 +31,7 @@ export function TourCard({ tour, onMap }: { tour: Tour; onMap?: (id: string) => 
         <h3 className="mt-2 text-xl text-fg">{tx(tour.title, lang)}</h3>
         <p className="mt-2 text-sm leading-relaxed text-cream">{tx(tour.summary, lang)}</p>
         <p className="mt-3 text-sm text-muted">
-          {dayLabel(tour.days, lang)} · {transportLabel(tour.transport, t)} · {difficultyLabel(tour.difficulty, t)}
+          {difficultyLabel(tour.difficulty, t)}
           {tour.route.length > 1 ? ` · ${routeKm(tour.route)} ${t.km}` : ""}
         </p>
         {guide ? (

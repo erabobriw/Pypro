@@ -76,11 +76,17 @@ function TourPage() {
               }}
             />
           </div>
-          <ol className="mt-4 space-y-2">
+          <ol className="mt-5 border-l border-line">
             {tour.stops.map((stop, index) => (
-              <li key={tx(stop.name, lang)} className="flex gap-3 text-sm text-cream">
-                <span className="tabular-nums text-copper">{String(index + 1).padStart(2, "0")}</span>
-                {tx(stop.name, lang)}
+              <li key={tx(stop.name, lang)} className="relative pb-5 pl-6 text-sm text-cream last:pb-0">
+                <span
+                  className={`absolute top-1 -left-1.5 size-3 rounded-full border-2 ${
+                    stop.night ? "border-cream bg-ink" : "border-copper bg-bg"
+                  }`}
+                  aria-hidden
+                />
+                <span className="tabular-nums text-xs text-copper">{String(index + 1).padStart(2, "0")}</span>
+                <p className="text-fg">{tx(stop.name, lang)}</p>
               </li>
             ))}
           </ol>
