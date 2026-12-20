@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from django.db import transaction
 
-from guidematch.models import Guide, Region, Stop, Tour
-
 
 def _l3(kk: str, ru: str, en: str) -> dict[str, str]:
     return {"kk": kk, "ru": ru, "en": en}
@@ -593,8 +591,19 @@ TOURS = [
 
 
 @transaction.atomic
-def seed_catalog() -> tuple[int, int, int]:
-    """Idempotently populate regions, guides, tours, and stops in the database."""
+def seed_catalog(apps=None) -> tuple[int, int, int]:
+    """Idempotently populate regions, guides, tours, and stops in the database.
+
+    Pass ``apps`` from a data migration so historical models are used.
+    """
+    if apps is None:
+        from guidematch.models import Guide, Region, Stop, Tour
+    else:
+        Region = apps.get_model("guidematch", "Region")
+        Guide = apps.get_model("guidematch", "Guide")
+        Tour = apps.get_model("guidematch", "Tour")
+        Stop = apps.get_model("guidematch", "Stop")
+
     for order, item in enumerate(REGIONS):
         Region.objects.update_or_create(
             slug=item["slug"],

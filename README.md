@@ -11,12 +11,15 @@
 
 ## Запуск
 
-```powershell
-cd C:\Users\user\.gemini\antigravity\scratch\pypro-django
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py seed_catalog
-.\.venv\Scripts\python.exe manage.py runserver 8000
+```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate    # таблицы + каталог туров и гидов
+python manage.py runserver 8000
 ```
+
+`migrate` применяет `guidematch.0001_initial` (регионы, гиды, туры, остановки, брони) и `guidematch.0002_seed_catalog` (6 регионов, 8 гидов, 12 туров). Повторно обновить каталог: `python manage.py seed_catalog`.
 
 После запуска откройте `http://127.0.0.1:8000/`.
 Админ-панель доступна на `/admin/` (при необходимости создайте суперпользователя командой `manage.py createsuperuser`).
