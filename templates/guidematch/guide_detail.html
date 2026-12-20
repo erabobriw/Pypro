@@ -1,0 +1,43 @@
+{% extends "guidematch/base.html" %}
+{% load gm_tags %}
+
+{% block title %}{{ guide.name }} — {{ t.brand }}{% endblock %}
+
+{% block content %}
+<main class="container page-pad">
+  <a href="{% url 'guides_list' %}" class="text-copper" style="font-size:0.875rem">{{ t.navGuides }}</a>
+
+  <div style="margin-top:1rem;display:flex;align-items:flex-start;gap:1rem">
+    <span class="guide-avatar guide-avatar-lg">{{ guide.name|slice:":1" }}</span>
+    <div>
+      <h1 class="page-title" style="display:flex;align-items:center;gap:0.5rem">
+        {{ guide.name }}
+        {% if guide.verified %}
+          {% include "guidematch/partials/badge_check.html" with large=True aria_label=t.verified %}
+        {% endif %}
+      </h1>
+      <p class="text-muted" style="margin-top:0.5rem;font-size:0.875rem">
+        {% model_tx guide 'village' lang %} · {% model_tx guide.region 'name' lang %} · {{ guide.years }} {{ t.guideYears }}
+      </p>
+      <p class="text-cream" style="margin-top:0.25rem;font-size:0.875rem">
+        {{ t.guideLangs }}: {{ guide.languages|langs_text }}
+      </p>
+    </div>
+  </div>
+
+  <p class="text-cream" style="margin-top:1.25rem;max-width:42rem;font-size:1rem">
+    {% model_tx guide 'bio' lang %}
+  </p>
+
+  <div style="margin-top:1.5rem">
+    {% include "guidematch/partials/map_canvas.html" %}
+  </div>
+
+  <h2 class="sub-title" style="margin-top:2rem">{{ t.guideTours }}</h2>
+  <div class="grid-2" style="margin-top:1rem">
+    {% for tour in tours %}
+      {% include "guidematch/partials/tour_card.html" with tour=tour show_on_map=False %}
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

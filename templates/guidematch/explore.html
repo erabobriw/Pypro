@@ -1,0 +1,95 @@
+{% extends "guidematch/base.html" %}
+{% load gm_tags %}
+
+{% block title %}{{ t.navTours }} — {{ t.brand }}{% endblock %}
+
+{% block content %}
+<main class="container page-pad-sm">
+  <h1 class="section-title">{{ t.mapTitle }}</h1>
+  <p class="text-cream" style="margin-top:0.5rem;max-width:42rem;font-size:0.875rem">{{ t.mapNote }}</p>
+
+  <form method="get" action="{% url 'explore' %}" class="filter-grid" data-explore-form>
+    <label class="filter-label">
+      {{ t.fromLabel }}
+      <input
+        type="text"
+        name="from"
+        value="{{ search.from }}"
+        placeholder="{{ t.fromPlaceholder }}"
+        class="filter-control"
+      />
+    </label>
+
+    <label class="filter-label">
+      {{ t.searchSubmit }}
+      <input
+        type="text"
+        name="q"
+        value="{{ search.q }}"
+        placeholder="{{ t.searchPlaceholder }}"
+        class="filter-control"
+      />
+    </label>
+
+    <label class="filter-label">
+      {{ t.filtersRegion }}
+      <select name="region" class="filter-control">
+        <option value="all"{% if search.region == "all" %} selected{% endif %}>{{ t.filtersAll }}</option>
+        {% for region in regions %}
+          <option value="{{ region.slug }}"{% if search.region == region.slug %} selected{% endif %}>
+            {% model_tx region 'name' lang %}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label class="filter-label">
+      {{ t.filtersTransport }}
+      <select name="transport" class="filter-control">
+        <option value="all"{% if search.transport == "all" %} selected{% endif %}>{{ t.filtersAll }}</option>
+        {% for code, label in transports %}
+          <option value="{{ code }}"{% if search.transport == code %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label class="filter-label">
+      {{ t.filtersDifficulty }}
+      <select name="difficulty" class="filter-control">
+        <option value="all"{% if search.difficulty == "all" %} selected{% endif %}>{{ t.filtersAll }}</option>
+        {% for code, label in difficulties %}
+          <option value="{{ code }}"{% if search.difficulty == code %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <div style="display:flex;align-items:flex-end">
+      <button type="submit" class="btn-primary" style="width:100%">{{ t.searchSubmit }}</button>
+    </div>
+  </form>
+
+  <div class="explore-layout">
+    <div class="explore-list">
+      {% if not tours %}
+        <div class="surface-box-lg">
+          <p class="text-cream">{{ t.filtersEmpty }}</p>
+          <a href="{% url 'explore' %}" class="btn-outline" style="margin-top:1rem">{{ t.filtersClear }}</a>
+        </div>
+      {% else %}
+        {% for tour in tours %}
+          <div
+            class="tour-card-wrap{% if tour.slug == focus_id %} is-focused{% endif %}"
+            data-tour-id="{{ tour.slug }}"
+          >
+            {% include "guidematch/partials/tour_card.html" with tour=tour show_on_map=True %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="explore-map-col">
+      {% include "guidematch/partials/map_canvas.html" %}
+    </div>
+  </div>
+</main>
+{% endblock %}

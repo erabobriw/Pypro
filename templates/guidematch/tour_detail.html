@@ -1,0 +1,169 @@
+{% extends "guidematch/base.html" %}
+{% load static gm_tags %}
+
+{% block title %}{% model_tx tour 'title' lang %} — {{ t.brand }}{% endblock %}
+
+{% block content %}
+<main class="container page-pad-sm">
+  <a
+    href="{% url 'explore' %}?focus={{ tour.slug }}&region={{ tour.region_id }}"
+    class="text-copper"
+    style="font-size:0.875rem"
+  >
+    {{ t.detailBack }}
+  </a>
+
+  <div class="tour-layout">
+    <div>
+      <p class="kicker">{% model_tx tour.region 'name' lang %}</p>
+      <h1 class="page-title" style="margin-top:0.5rem">{% model_tx tour 'title' lang %}</h1>
+      <p class="text-muted" style="margin-top:0.75rem;font-size:0.875rem">
+        {% days_text tour.days lang %} · {% transport_text tour.transport t %} · {% difficulty_text tour.difficulty t %} ·
+        <span class="tabular-nums text-fg">{{ tour.price_kzt|kzt }}</span> {{ t.perPerson }}{% if tour|tour_km %} · {{ tour|tour_km }} {{ t.km }}{% endif %}
+      </p>
+
+      <img src="{% static tour.image %}" alt="{% model_tx tour 'title' lang %}" class="tour-hero-img" />
+      <p class="text-cream" style="margin-top:1.25rem;font-size:1rem;line-height:1.625">
+        {% model_tx tour 'summary' lang %}
+      </p>
+
+      <h2 class="sub-title" style="margin-top:2rem">{{ t.detailRoute }}</h2>
+      <p class="text-cream" style="margin-top:0.5rem;font-size:0.875rem">
+        {% if road_tour %}{{ t.detailSchematic }}{% else %}{{ t.detailNoRoad }}{% endif %}
+      </p>
+      <div style="margin-top:1rem">
+        {% include "guidematch/partials/map_canvas.html" %}
+      </div>
+
+      <ol class="timeline">
+        {% for stop in stops %}
+          <li class="timeline-item">
+            <span class="timeline-dot{% if stop.is_night %} is-night{% endif %}" aria-hidden="true"></span>
+            <span class="tabular-nums text-copper" style="font-size:0.75rem">{{ forloop.counter|pad2 }}</span>
+            <p class="text-fg">{% model_tx stop 'name' lang %}</p>
+          </li>
+        {% endfor %}
+      </ol>
+
+      <h2 class="sub-title" style="margin-top:2rem">{{ t.detailMeeting }}</h2>
+      <p class="text-cream" style="margin-top:0.5rem;font-size:0.875rem">{% model_tx tour 'meeting' lang %}</p>
+
+      <h2 class="sub-title" style="margin-top:2rem">{{ t.detailIncludes }}</h2>
+      <ul class="text-cream" style="margin-top:0.5rem;display:grid;gap:0.25rem;font-size:0.875rem">
+        {% for item in tour.includes_json %}
+          <li>{{ item|tx:lang }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if tour.guide %}
+        <a
+          href="{% url 'guide_detail' tour.guide.slug %}"
+          class="surface-box"
+          style="margin-top:2rem;display:flex;align-items:flex-start;gap:0.75rem"
+        >
+          <span class="guide-avatar">{{ tour.guide.name|slice:":1" }}</span>
+          <span>
+            <span class="text-fg" style="display:flex;align-items:center;gap:0.25rem">
+              {% include "guidematch/partials/badge_check.html" %}
+              {{ tour.guide.name }}
+              <span class="text-moss" style="font-size:0.75rem">{{ t.verified }}</span>
+            </span>
+            <span class="text-cream" style="margin-top:0.25rem;display:block;font-size:0.875rem">
+              {% model_tx tour.guide 'bio' lang %}
+            </span>
+          </span>
+        </a>
+      {% endif %}
+    </div>
+
+    <section class="booking-panel" data-booking-panel data-price-kzt="{{ tour.price_kzt }}">
+      <form method="post" action="{% url 'tour_detail' tour.slug %}">
+        {% csrf_token %}
+        <h2 class="sub-title">{{ t.bookingTitle }}</h2>
+        <p class="text-muted" style="margin-top:0.25rem;font-size:0.875rem">{{ t.departuresTitle }}</p>
+
+        <input type="hidden" name="date" value="{{ selected_date }}" />
+
+        <div class="dep-row">
+          {% for dep in departures %}
+            <button
+              type="button"
+              data-dep-date="{{ dep.iso }}"
+              data-dep-seats="{{ dep.seats }}"
+              class="dep-chip{% if dep.iso == selected_date %} is-active{% endif %}"
+            >
+              <span class="text-fg" style="display:block;font-size:0.875rem">{{ dep.label }}</span>
+              <span
+                class="tabular-nums {% if dep.seats == 0 %}text-copper{% else %}text-muted{% endif %}"
+                style="display:block;font-size:0.75rem"
+              >
+                {% if dep.seats == 0 %}{{ t.spotsNone }}{% else %}{{ dep.seats }} {{ t.spotsLeft }}{% endif %}
+              </span>
+            </button>
+          {% endfor %}
+        </div>
+
+        <label class="text-muted" style="margin-top:0.75rem;display:block;font-size:0.875rem">
+          {{ t.bookingPeople }}
+          <select
+            name="people"
+            class="filter-control"
+            style="background:var(--color-bg);margin-top:0.25rem"
+          >
+            {% for count in people_range %}
+              <option value="{{ count }}"{% if count == selected_people %} selected{% endif %}>{{ count }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <dl style="margin-top:1rem;display:grid;gap:0.5rem;font-size:0.875rem">
+          <div class="booking-row">
+            <dt class="text-muted">{{ t.bookingPay }}</dt>
+            <dd class="tabular-nums text-fg" data-booking-out="pay">{{ quote.pay|kzt }}</dd>
+          </div>
+          <div class="booking-row">
+            <dt class="text-muted">{{ t.bookingFee }}</dt>
+            <dd class="tabular-nums text-fg" data-booking-out="fee">{{ quote.fee|kzt }}</dd>
+          </div>
+          <div class="booking-row">
+            <dt class="text-muted">{{ t.bookingPayout }}</dt>
+            <dd class="tabular-nums text-fg" data-booking-out="payout">{{ quote.payout|kzt }}</dd>
+          </div>
+        </dl>
+
+        <div style="margin-top:0.75rem">
+          {% include "guidematch/partials/split_bar.html" with pay=quote.pay fee=quote.fee %}
+        </div>
+
+        {% if booking_error == "date" %}
+          <p class="text-copper" style="margin-top:0.75rem;font-size:0.875rem">{{ t.bookingNeedDate }}</p>
+        {% endif %}
+        <p class="text-copper" style="margin-top:0.75rem;font-size:0.875rem" data-booking-full{% if booking_error != "full" %} hidden{% endif %}>
+          {{ t.bookingFull }}
+        </p>
+
+        {% if booked %}
+          <p class="held-banner">
+            {{ t.bookingHeld }}.
+            <a href="{% url 'bookings_list' %}" class="text-copper">{{ t.bookingMine }}</a>
+          </p>
+        {% endif %}
+
+        <button
+          type="submit"
+          data-booking-submit
+          class="btn-primary btn-primary-lg"
+          style="margin-top:1rem;width:100%"
+          {% if active_seats < selected_people %}disabled{% endif %}
+        >
+          {{ t.bookingHold }}
+        </button>
+
+        <p class="text-muted" style="margin-top:0.75rem;font-size:0.75rem;line-height:1.625">
+          {{ t.bookingDemo }}
+        </p>
+      </form>
+    </section>
+  </div>
+</main>
+{% endblock %}

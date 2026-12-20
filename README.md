@@ -1,18 +1,22 @@
-# Pypro
+# GuideMatch (Django)
 
-Website for tours in Kazakhstan.
+Платформа поиска местных гидов и туров по Казахстану, перенесённая на Django.
 
-Built with Vite, TanStack Router, React.
+## Возможности
+- Каталог из 12 туров по 6 регионам Казахстана и 8 проверенных гидов (SQLite / Django ORM + Django Admin).
+- Мультиязычность (`kk` / `ru` / `en`) с переключением в шапке и сохранением выбора в сессии.
+- Фильтрация по городу отправления (`from`), поисковому запросу (`q`), региону, транспорту и сложности.
+- Интерактивная карта Казахстана на Leaflet с маршрутами, остановками (включая ночёвки и фото) и API трассировки (`/api/trace-route/`) через OSRM / Valhalla с fallback на схему.
+- Калькулятор комиссии 12% на главной странице и бронирование дат выезда (следующие 6 суббот) с проверкой оставшихся мест и эскроу-разбивкой в `/bookings/`.
 
-## Development
+## Запуск
 
-```bash
-npm install
-npm run dev
+```powershell
+cd C:\Users\user\.gemini\antigravity\scratch\pypro-django
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_catalog
+.\.venv\Scripts\python.exe manage.py runserver 8000
 ```
 
-## Build
-
-```bash
-npm run build
-```
+После запуска откройте `http://127.0.0.1:8000/`.
+Админ-панель доступна на `/admin/` (при необходимости создайте суперпользователя командой `manage.py createsuperuser`).

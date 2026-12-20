@@ -1,8 +1,6 @@
-node_modules
-.vercel
-.grok
-screenshots
-attachments
-dist
-*.log
-.nitro
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+.DS_Store

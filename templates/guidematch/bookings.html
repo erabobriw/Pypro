@@ -1,0 +1,72 @@
+{% extends "guidematch/base.html" %}
+{% load gm_tags %}
+
+{% block title %}{{ t.bookingMine }} — {{ t.brand }}{% endblock %}
+
+{% block content %}
+<main class="container narrow page-pad">
+  <h1 class="page-title">{{ t.bookingMine }}</h1>
+  <p class="text-cream" style="margin-top:0.75rem;font-size:0.875rem">{{ t.bookingDemo }}</p>
+
+  {% if not bookings %}
+    <div class="surface-box-lg" style="margin-top:2rem">
+      <p class="text-cream">{{ t.bookingEmpty }}</p>
+      <a href="{% url 'explore' %}" class="text-copper" style="margin-top:1rem;display:inline-flex;height:2.75rem;align-items:center">
+        {{ t.navTours }}
+      </a>
+    </div>
+  {% else %}
+    <ul style="margin-top:1.5rem;display:grid;gap:0.75rem">
+      {% for item in bookings %}
+        <li class="surface-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0.75rem">
+            <div>
+              <a
+                href="{% url 'tour_detail' item.tour.slug %}"
+                style="font-family:var(--font-serif);font-size:1.25rem;color:var(--color-fg)"
+              >
+                {% model_tx item.tour 'title' lang %}
+              </a>
+              <p class="text-muted" style="margin-top:0.25rem;font-size:0.875rem">
+                {{ t.bookingWhen }}:
+                <span class="tabular-nums text-cream">{{ item.departure_date|date:"Y-m-d" }}</span> · {{ item.people }}
+              </p>
+            </div>
+            <span class="escrow-pill">{{ t.bookingStatus }}</span>
+          </div>
+
+          <div style="margin-top:0.75rem">
+            {% include "guidematch/partials/split_bar.html" with pay=item.pay_kzt fee=item.fee_kzt %}
+          </div>
+
+          <dl class="split-dl" style="margin-top:0.75rem">
+            <div>
+              <dt class="text-muted">{{ t.bookingPay }}</dt>
+              <dd class="tabular-nums text-fg">{{ item.pay_kzt|kzt }}</dd>
+            </div>
+            <div>
+              <dt class="text-muted">{{ t.bookingFee }}</dt>
+              <dd class="tabular-nums text-copper">{{ item.fee_kzt|kzt }}</dd>
+            </div>
+            <div>
+              <dt class="text-muted">{{ t.bookingPayout }}</dt>
+              <dd class="tabular-nums text-fg">{{ item.payout_kzt|kzt }}</dd>
+            </div>
+          </dl>
+
+          <form method="post" action="{% url 'cancel_booking' item.id %}">
+            {% csrf_token %}
+            <button
+              type="submit"
+              class="text-muted"
+              style="margin-top:1rem;height:2.75rem;background:transparent;border:0;padding:0;font-size:0.875rem"
+            >
+              {{ t.bookingCancel }}
+            </button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</main>
+{% endblock %}

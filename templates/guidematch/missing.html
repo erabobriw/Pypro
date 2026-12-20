@@ -1,0 +1,13 @@
+{% extends "guidematch/base.html" %}
+
+{% block title %}{{ t.missingTitle }} — {{ t.brand }}{% endblock %}
+
+{% block content %}
+<main class="container narrow" style="padding-block:4rem">
+  <h1 class="section-title">{{ t.missingTitle }}</h1>
+  <p class="text-cream" style="margin-top:0.75rem">{{ t.missingBody }}</p>
+  <a href="{{ back_url }}" class="text-copper" style="margin-top:1.5rem;display:inline-flex;height:2.75rem;align-items:center">
+    {{ back_label }}
+  </a>
+</main>
+{% endblock %}

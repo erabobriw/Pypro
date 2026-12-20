@@ -1,0 +1,18 @@
+<div
+  id="tour-map"
+  data-gm-map
+  class="map-frame {% if map_config.compact %}map-compact{% else %}map-stage{% endif %}"
+>
+  <div class="map-canvas-root">
+    <div data-map-canvas style="width:100%;height:100%"></div>
+    <div data-map-loading class="map-loading">{{ t.mapLoading }}</div>
+    <div data-map-chips class="map-chips-bar" hidden>
+      <div class="gm-chips"></div>
+    </div>
+    <aside data-map-aside class="map-aside" hidden></aside>
+  </div>
+  <p data-map-note class="map-note-overlay"{% if map_config.focusId %} hidden{% endif %}>
+    {{ t.mapNote }}
+  </p>
+  {{ map_config|json_script:"gm-map-data" }}
+</div>
